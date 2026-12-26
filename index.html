@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hack Rescue: get your account back</title>
+<meta name="claude:search" content="A recovery guide for hacked social media accounts and servers. Pick what was hacked, follow the steps, and write a complaint for cybercrime reporting in India.">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#10273a;--line:#c5d3dd;--go:#0b6e69;--on:#fff;--alert:#ffd23f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1c28;--card:#152a3a;--ink:#e7f0f6;--line:#2e485c;--go:#5fd0c5;--on:#062624;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d1c28;--card:#152a3a;--ink:#e7f0f6;--line:#2e485c;--go:#5fd0c5;--on:#062624;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+.bar,.hero,footer{background:#10273a;color:#fff;padding:1rem max(1rem,calc((100% - 52rem)/2))}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}.bar a,footer a{color:#fff;margin-right:1rem;text-decoration:none}
+.hero{padding-top:2.5rem;padding-bottom:2.5rem;border-bottom:4px solid var(--alert)}.hero p{max-width:34rem}
+main{max-width:54rem;margin:auto;padding:1rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 1.25rem 1.25rem;margin:1.25rem 0}
+h1{font-size:2.4rem;line-height:1.15;margin:0 0 .5rem}h2{font-size:1.3rem;margin:1.25rem 0 .7rem}
+.warn{background:var(--alert);color:#201a00;padding:.8rem 1rem;border-radius:6px;font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;padding:.5rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],.main{background:var(--go);color:var(--on);border-color:var(--go)}
+#steps{border-top:1px solid var(--line);margin-top:1rem;padding-top:.5rem}
+li{margin-bottom:.5rem}a{color:var(--go);overflow-wrap:anywhere}
+label{display:block;margin:.6rem 0}input,textarea{display:block;width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+html:root{--bg:#050a07;--card:#0b140f;--ink:#d7ffe4;--line:#1f5c39;--go:#2bff88;--on:#03140a;--alert:#ffb000;color-scheme:dark}
+body{background:var(--bg) linear-gradient(rgba(43,255,136,.07) 1px,transparent 1px) 0 0/100% 28px}
+body,button,input,textarea{font-family:ui-monospace,Consolas,monospace}
+.bar,.hero,footer{background:#020503;color:var(--ink);border-bottom:1px solid var(--line)}
+.bar a,footer a{color:var(--go)}
+h1,h2,.bar strong{color:var(--go);text-shadow:0 0 12px rgba(43,255,136,.55)}
+h1::before{content:'> '}h1::after{content:'_';animation:blink 1s steps(1) infinite}h2::before{content:'// '}
+section{box-shadow:0 0 18px rgba(43,255,136,.12)}
+button{transition:box-shadow .2s,transform .2s}button:hover,button:focus-visible{box-shadow:0 0 14px var(--go);transform:translateY(-2px)}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){h1::after{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<nav class="bar"><strong>Hack Rescue</strong><span><a href="#recover">Recover</a><a href="#secure">Secure</a><a href="#report">Report</a></span></nav>
+<header class="hero">
+<h1>Hacked? Get your account back.</h1>
+<p>Clear recovery steps for social media accounts and servers, and help writing your complaint.</p>
+</header>
+<main>
+<p class="warn">Lost money? Call 1930 now and contact your bank. Never share an OTP or password with anyone, including this site.</p>
+<section id="recover">
+<h2>What was hacked?</h2>
+<div class="pick" id="pick"></div>
+<div id="steps" aria-live="polite"></div>
+
+</section>
+<section id="secure">
+<h2>Then lock everything down</h2>
+<ul>
+<li>Secure your email first, because password reset links go there.</li>
+<li>Use a new, different password for each account.</li>
+<li>Turn on two-factor authentication.</li>
+<li>Warn friends not to send money or click links from your account.</li>
+</ul>
+
+</section>
+<section id="report">
+<h2>Write your complaint</h2>
+<p>Nothing you type is sent or saved.</p>
+<label>Your name<input id="n"></label>
+<label>Your username or server name<input id="u"></label>
+<label>When you noticed it<input id="t" placeholder="26 December, 9 pm"></label>
+<label>What happened<textarea id="w" rows="3"></textarea></label>
+<button class="main" id="make">Write complaint</button>
+<label>Your complaint<textarea id="out" rows="10"></textarea></label>
+<p>Copy it, attach screenshots and file it at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a> or your police station. Only the police and the company can trace who did it.</p>
+</section>
+</main>
+<footer>Hack Rescue is an independent guide, not linked to any platform or police agency. Cybercrime helpline in India: 1930.</footer>
+<script>
+const save="Take screenshots of strange messages, logins and emails.";
+const D={
+Instagram:["https://instagram.com/hacked",["Open the recovery link below and follow the prompts.","Check your email for Instagram’s security alert and use its undo link if there is one.","Once in, change the password and remove unknown devices in Accounts Center.","Check the linked email, phone and connected apps."]],
+Facebook:["https://facebook.com/hacked",["Open the recovery link, ideally on a device you used before.","Change the password and log out unknown sessions.","Check the email, phone, page admins and ad payments."]],
+WhatsApp:["https://faq.whatsapp.com",["Register your number again in WhatsApp with the SMS code. This logs the intruder out.","If it asks for a PIN you never set, follow WhatsApp’s help page; there may be a waiting period.","Remove unknown entries under Linked devices and turn on two-step verification."]],
+"Google / YouTube":["https://accounts.google.com/signin/recovery",["Use account recovery from a familiar device and place.","Run Security Checkup and remove unknown devices and apps.","Check Gmail forwarding rules and filters, and your YouTube channel permissions."]],
+X:["https://help.x.com",["Reset your password. If your email was changed, search the help centre for compromised accounts.","Revoke unknown apps and sessions, then delete posts you didn’t make."]],
+Snapchat:["https://accounts.snapchat.com",["Reset your password, or contact Snapchat Support if that fails.","End unknown sessions and check your email and phone number."]],
+Telegram:["https://telegram.org/faq",["In Settings, open Devices and end all other sessions.","Turn on two-step verification.","Check with Telegram support if you can no longer log in."]],
+LinkedIn:["https://www.linkedin.com/help",["Reset your password, or report a compromised account in the help centre.","Sign out of unknown sessions and check your email addresses."]],
+Server:["https://www.cert-in.org.in",["Disconnect it from the network, but keep it powered on to preserve evidence. In the cloud, take a disk snapshot.","Save the logs before changing anything.","Look for unknown users, SSH keys, scheduled tasks and processes.","From a clean computer, replace all passwords, keys and tokens.","Rebuild from a clean backup and patch the hole before going online.","Report the incident to CERT-In."]]};
+const pick=document.getElementById('pick'),box=document.getElementById('steps');
+let cur;
+function show(k){cur=k;for(const b of pick.children)b.setAttribute('aria-pressed',b.textContent===k);
+const [url,s]=D[k];
+box.innerHTML='<ol>'+[save,...s].map(x=>'<li>'+x+'</li>').join('')+'</ol><a href="'+url+'" target="_blank" rel="noopener">'+url+'</a>'}
+for(const k in D){const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);pick.appendChild(b)}
+show('Instagram');
+const v=id=>document.getElementById(id).value.trim()||'________';
+document.getElementById('make').onclick=()=>{
+document.getElementById('out').value=`To the Cyber Crime Cell,
+
+Subject: Unauthorised access to my ${cur} ${cur==='Server'?'':'account'}
+
+I am ${v('n')}. My ${cur} username or server, ${v('u')}, was accessed without my permission. I noticed this on ${v('t')}.
+
+What happened: ${v('w')}
+
+I request you to investigate, obtain the login records from the service provider and take action. I will provide screenshots and other evidence.
+
+Yours sincerely,
+${v('n')}`};
+</script>
+</body>
+</html>
